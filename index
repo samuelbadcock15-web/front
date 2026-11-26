@@ -1,0 +1,2583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Goody Tonight Show — Production & Application Hub (ioii.io)</title>
+  <style>
+    :root {
+      --bg: #07020d;
+      --card-bg: #140726;
+      --panel-bg: #0d041a;
+      --cyan: #00f0ff;
+      --gold: #ffda66;
+      --gold-glow: #ffeaa7;
+      --green: #39ff14;
+      --pink: #ff79b0;
+      --red: #ff7675;
+      --purple: #a29bfe;
+      --orange: #ff9f43;
+      --border-dark: #3a1a59;
+      --text: #ffffff;
+      --text-muted: #d1c4e9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 40px;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(108, 92, 231, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(255, 121, 176, 0.18) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+
+    .hub-container {
+      width: 100%;
+      max-width: 1080px;
+    }
+
+    /* BRAND HEADER */
+    .brand-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-family: monospace;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: 1.8px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      display: inline-block;
+      text-shadow:
+        0 0 12px rgba(255, 218, 102, 0.7),
+        0 0 28px rgba(255, 159, 67, 0.45);
+      background: linear-gradient(90deg, #ffd700 0%, #ffffff 40%, #ffeaa7 60%, #ffd700 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: neonSweep 4s linear infinite;
+    }
+
+    @keyframes neonSweep {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .tagline-lead {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .tagline-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      max-width: 780px;
+      margin: 0 auto;
+      line-height: 1.45;
+    }
+
+    /* GOLDEN GLOWING STAR HERO */
+    .star-hero-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 18px 0 24px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .star-button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      width: 148px;
+      height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      outline: none;
+      transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .star-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 15px rgba(255, 218, 102, 0.85))
+              drop-shadow(0 0 35px rgba(255, 170, 0, 0.6));
+      animation: starPulse 2.2s infinite ease-in-out;
+    }
+
+    @keyframes starPulse {
+      0% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 14px rgba(255, 218, 102, 0.8)) drop-shadow(0 0 28px rgba(255, 170, 0, 0.5)); }
+      50% { transform: scale(1.08) rotate(4deg); filter: drop-shadow(0 0 24px rgba(255, 234, 167, 1)) drop-shadow(0 0 45px rgba(255, 159, 67, 0.9)); }
+      100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 14px rgba(255, 218, 102, 0.8)) drop-shadow(0 0 28px rgba(255, 170, 0, 0.5)); }
+    }
+
+    .star-inner-text {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 76px;
+      text-align: center;
+      pointer-events: none;
+      color: #120422;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.1;
+      font-size: 9.5px;
+      letter-spacing: 0.5px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    .star-inner-text span {
+      display: block;
+      font-size: 11.5px;
+      letter-spacing: 0.8px;
+      white-space: nowrap;
+    }
+
+    .star-button:hover {
+      transform: scale(1.12);
+    }
+
+    .star-cue {
+      margin-top: 6px;
+      font-family: monospace;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      color: var(--gold);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-shadow: 0 0 10px rgba(255, 218, 102, 0.6);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      background-color: var(--green);
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 8px var(--green);
+      animation: pulseAnim 1.5s infinite;
+    }
+
+    .pulse-dot.off-air {
+      background-color: var(--red);
+      box-shadow: 0 0 8px var(--red);
+    }
+
+    @keyframes pulseAnim {
+      0% { transform: scale(0.9); opacity: 0.7; }
+      50% { transform: scale(1.3); opacity: 1; }
+      100% { transform: scale(0.9); opacity: 0.7; }
+    }
+
+    /* 5-STAR QUICK ACCESS BAR */
+    .quick-access-bar {
+      background: var(--card-bg);
+      border: 1.5px solid rgba(255, 218, 102, 0.35);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 0 28px rgba(255, 218, 102, 0.1);
+    }
+
+    .quick-access-title {
+      font-size: 11px;
+      font-family: monospace;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .stars-flex-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 850px) {
+      .stars-flex-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 550px) {
+      .stars-flex-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .quick-node-btn {
+      background: var(--panel-bg);
+      border: 1.5px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .quick-node-btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: 0 0 16px rgba(255, 218, 102, 0.28);
+    }
+
+    .node-star-icon {
+      width: 24px;
+      height: 24px;
+      margin-bottom: 6px;
+    }
+
+    .node-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+
+    .node-sub {
+      font-size: 9.5px;
+      font-family: monospace;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ONLINE / OFFLINE STATUS COLORS */
+    .status-offline {
+      color: var(--red) !important;
+      font-weight: 800;
+      text-shadow: 0 0 8px rgba(255, 118, 117, 0.5);
+    }
+
+    .status-online {
+      color: var(--green) !important;
+      font-weight: 800;
+      text-shadow: 0 0 8px rgba(57, 255, 20, 0.5);
+    }
+
+    /* ACTION GATEWAY CARDS */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .portal-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .portal-grid { grid-template-columns: 1fr; }
+    }
+
+    .portal-btn-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .portal-btn-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-guidelines:hover { border-color: var(--gold); box-shadow: 0 0 20px rgba(255, 218, 102, 0.3); }
+    .card-rules:hover { border-color: var(--purple); box-shadow: 0 0 20px rgba(162, 155, 254, 0.35); }
+    .card-voicewall:hover { border-color: var(--orange); box-shadow: 0 0 20px rgba(255, 159, 67, 0.35); }
+    .card-contestant:hover { border-color: var(--pink); box-shadow: 0 0 20px rgba(255, 121, 176, 0.3); }
+    .card-charity:hover { border-color: var(--green); box-shadow: 0 0 20px rgba(57, 255, 20, 0.3); }
+
+    .card-icon {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .card-guidelines .card-title { color: var(--gold); }
+    .card-rules .card-title { color: var(--purple); }
+    .card-voicewall .card-title { color: var(--orange); }
+    .card-contestant .card-title { color: var(--pink); }
+    .card-charity .card-title { color: var(--green); }
+
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .card-action-cue {
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* MODAL WINDOW SYSTEM */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(5, 2, 10, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 28px;
+      position: relative;
+      overflow-y: auto;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+      border: 2px solid;
+      animation: modalPop 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+
+    @keyframes modalPop {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-box.modal-wide {
+      max-width: 860px;
+    }
+
+    .modal-box.modal-wall {
+      max-width: 980px;
+    }
+
+    .border-watch { border-color: var(--gold); }
+    .border-guidelines { border-color: var(--gold); }
+    .border-rules { border-color: var(--purple); }
+    .border-voicewall { border-color: var(--orange); }
+    .border-contestant { border-color: var(--pink); }
+    .border-charity { border-color: var(--green); }
+    .border-node { border-color: var(--gold); }
+    .border-draft { border-color: var(--cyan); }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: #2b1154;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-close-btn:hover {
+      background: var(--red);
+    }
+
+    .modal-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      padding-right: 36px;
+    }
+
+    .modal-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    /* PRE-GENERATED EMAIL DRAFT SCREEN */
+    .draft-instruction-banner {
+      background: rgba(255, 218, 102, 0.1);
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .draft-instruction-banner strong {
+      color: var(--gold);
+    }
+
+    .draft-block {
+      background: var(--panel-bg);
+      border: 1.5px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .draft-field-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .draft-field-label {
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn-mini-copy {
+      background: rgba(0, 240, 255, 0.14);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-mini-copy:hover {
+      background: var(--cyan);
+      color: #07020d;
+    }
+
+    .draft-subject-text {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      background: rgba(255, 218, 102, 0.06);
+      border: 1px solid rgba(255, 218, 102, 0.25);
+      border-radius: 8px;
+      user-select: text;
+    }
+
+    .draft-body-pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #ffffff;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      user-select: text;
+    }
+
+    .draft-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-copy-draft {
+      flex: 1;
+      min-width: 180px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: none;
+      background: var(--cyan);
+      color: #07020d;
+      font-weight: 900;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+    }
+
+    .btn-copy-draft:hover {
+      opacity: 0.92;
+    }
+
+    .btn-draft-done {
+      flex: 1;
+      min-width: 180px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1.5px solid var(--gold);
+      background: transparent;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+    }
+
+    .btn-draft-done:hover {
+      background: var(--gold);
+      color: #07020d;
+    }
+
+    .copy-status-tag {
+      font-size: 11px;
+      font-family: monospace;
+      color: var(--green);
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* FEED GALLERY & HTML CANVAS VIDEOS (VOICE WALL + CHARITY FEED) */
+    .wall-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .wall-banner {
+      background: rgba(255, 159, 67, 0.12);
+      border: 1px solid var(--orange);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--text);
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .charity-banner {
+      background: rgba(57, 255, 20, 0.08);
+      border: 1px solid var(--green);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--text);
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .voice-wall-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .voice-wall-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 580px) {
+      .voice-wall-grid { grid-template-columns: 1fr; }
+    }
+
+    .voice-clip-card {
+      background: var(--panel-bg);
+      border: 1.5px solid var(--border-dark);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .voice-clip-card.funny-card {
+      border-color: rgba(255, 118, 117, 0.65);
+    }
+
+    .voice-clip-card.charity-card {
+      border-color: rgba(57, 255, 20, 0.45);
+    }
+
+    .html-video-player {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #05020b;
+      overflow: hidden;
+    }
+
+    .html-video-player canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .html-video-controls {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: monospace;
+      font-size: 11px;
+    }
+
+    .video-play-btn {
+      background: var(--gold);
+      color: #07020d;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: monospace;
+      font-size: 10.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .video-play-btn:hover {
+      background: #fff;
+    }
+
+    .video-timecode {
+      color: var(--text-muted);
+      font-size: 10.5px;
+    }
+
+    .voice-clip-body {
+      padding: 14px;
+    }
+
+    .voice-clip-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .clip-tag {
+      font-size: 10px;
+      font-family: monospace;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .clip-tag.good-tag {
+      background: rgba(57, 255, 20, 0.14);
+      color: var(--green);
+    }
+
+    .clip-tag.funny-tag {
+      background: rgba(255, 118, 117, 0.16);
+      color: var(--red);
+    }
+
+    .clip-tag.charity-tag {
+      background: rgba(0, 240, 255, 0.14);
+      color: var(--cyan);
+    }
+
+    .voice-clip-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 5px;
+    }
+
+    .voice-clip-summary {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .btn-secondary-outline {
+      background: transparent;
+      border: 1.5px solid var(--orange);
+      color: var(--orange);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary-outline:hover {
+      background: var(--orange);
+      color: #07020d;
+    }
+
+    .btn-secondary-green {
+      background: transparent;
+      border: 1.5px solid var(--green);
+      color: var(--green);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary-green:hover {
+      background: var(--green);
+      color: #07020d;
+    }
+
+    /* FORM & CONTENT STYLING INSIDE MODALS */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 580px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      background: var(--panel-bg);
+      border: 1.5px solid var(--border-dark);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--cyan);
+    }
+
+    .guardrail-strip {
+      background: rgba(0, 240, 255, 0.06);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 11px;
+      font-family: monospace;
+      color: var(--cyan);
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .guideline-body {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 18px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .guideline-body h3 {
+      font-size: 13.5px;
+      margin: 16px 0 6px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+      padding-bottom: 4px;
+    }
+
+    .guideline-body h3:first-child {
+      margin-top: 0;
+    }
+
+    .border-guidelines .guideline-body h3 { color: var(--gold); }
+    .border-rules .guideline-body h3 { color: var(--purple); }
+
+    .rules-list {
+      margin-left: 18px;
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
+
+    .rules-list li {
+      margin-bottom: 6px;
+    }
+
+    .rules-list ul {
+      margin-left: 18px;
+      margin-top: 4px;
+    }
+
+    .rules-list strong {
+      color: #fff;
+    }
+
+    .checkbox-wrap {
+      display: flex;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 12px 0 16px 0;
+      line-height: 1.4;
+    }
+
+    .checkbox-wrap input {
+      margin-top: 2px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    .btn-submit-action {
+      width: 100%;
+      padding: 13px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 800;
+      font-size: 13.5px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      color: #07020d;
+      margin-top: 6px;
+      transition: opacity 0.2s;
+    }
+
+    .btn-submit-action:hover {
+      opacity: 0.9;
+    }
+
+    .btn-gold { background: var(--gold); }
+    .btn-purple { background: var(--purple); }
+    .btn-orange { background: var(--orange); }
+    .btn-pink { background: var(--pink); }
+    .btn-green { background: var(--green); }
+
+    .error-alert {
+      display: none;
+      background: rgba(255, 118, 117, 0.12);
+      border: 1.5px solid var(--red);
+      color: var(--red);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      text-align: center;
+      margin-top: 10px;
+      font-weight: bold;
+      line-height: 1.4;
+    }
+
+    /* HOT SEAT ENTRY MODE SELECTOR (PERSON / PET / TOY) */
+    .entry-mode-box {
+      background: var(--panel-bg);
+      border: 1.5px solid var(--pink);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .entry-mode-title {
+      color: var(--gold);
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 4px;
+    }
+
+    .entry-mode-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .entry-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .entry-mode-grid { grid-template-columns: 1fr; }
+    }
+
+    .entry-mode-btn {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 10px 8px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    }
+
+    .entry-mode-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+    }
+
+    .entry-mode-btn.active {
+      border-color: var(--gold);
+      background: rgba(255, 218, 102, 0.12);
+      color: var(--gold);
+      box-shadow: 0 0 14px rgba(255, 218, 102, 0.25);
+    }
+
+    .entry-mode-emoji {
+      font-size: 20px;
+    }
+
+    .entry-mode-note {
+      margin-top: 10px;
+      font-size: 11.5px;
+      font-family: monospace;
+      color: var(--cyan);
+      background: rgba(0, 240, 255, 0.07);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    /* WATCH MODAL STREAM SCREEN */
+    .screen-container {
+      background: #000;
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: 0 0 25px rgba(255, 218, 102, 0.25);
+    }
+
+    .video-viewport {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: radial-gradient(circle at center, #1f0c3a 0%, #05020c 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .stream-overlay-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .live-badge-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.7);
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: monospace;
+      font-size: 11px;
+    }
+
+    .broadcast-feed-content {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .broadcast-logo {
+      font-size: 46px;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 0 10px var(--gold));
+    }
+
+    .broadcast-status-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .broadcast-status-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      max-width: 440px;
+      margin: 0 auto 16px auto;
+    }
+
+    .btn-connect-stream {
+      display: inline-block;
+      padding: 10px 22px;
+      border-radius: 8px;
+      background: var(--gold);
+      color: #07020d;
+      font-family: monospace;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-connect-stream:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 15px rgba(255, 218, 102, 0.7);
+    }
+
+    .stream-lower-bar {
+      background: #090314;
+      border-top: 1px solid var(--border-dark);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-family: monospace;
+    }
+
+    .viewer-counter {
+      color: var(--green);
+      font-weight: bold;
+    }
+
+    .audience-reaction-bar {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-react {
+      background: #1c0a32;
+      border: 1px solid var(--border-dark);
+      color: #fff;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: transform 0.1s, border-color 0.15s;
+    }
+
+    .btn-react:hover {
+      transform: scale(1.15);
+      border-color: var(--gold);
+    }
+
+    .helpline-ribbon {
+      background: rgba(255, 121, 176, 0.08);
+      border-left: 3px solid var(--pink);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SHARED SVG GRADIENT -->
+  <svg style="position: absolute; width: 0; height: 0;" aria-hidden="true">
+    <defs>
+      <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff6cc" />
+        <stop offset="35%" stop-color="#ffda66" />
+        <stop offset="75%" stop-color="#ffb703" />
+        <stop offset="100%" stop-color="#ff9f43" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="hub-container">
+   
+    <!-- BRAND HEADER -->
+    <div class="brand-header">
+      <div class="badge-pill">Broadcast Gateway • ioii.io • @Goody2nightshow</div>
+      <h1>The Goody Tonight Show</h1>
+      <p class="tagline-lead">
+        Introducing the world’s first live miniature digital global self-exclusion game show.
+      </p>
+      <p class="tagline-sub">
+        Players raise awareness whilst competing to win a prize by answering questions on self-exclusion rules and programmes that span countries right across the globe. New to the topic? Watch a few episodes to pick it up fast, then apply at <strong>ioii.io</strong> to take part!
+      </p>
+    </div>
+
+    <!-- BIG GOLDEN GLOWING STAR: TAP/CLICK TO WATCH -->
+    <div class="star-hero-wrap" id="starHeroTrigger">
+      <button type="button" class="star-button" aria-label="Tap to Watch the Show">
+        <svg class="star-svg" viewBox="0 0 100 100">
+          <polygon points="50,4 64,36 98,38 72,60 81,94 50,75 19,94 28,60 2,38 36,36"
+                   fill="url(#starGrad)"
+                   stroke="#ffffff"
+                   stroke-width="2.5"
+                   stroke-linejoin="round" />
+        </svg>
+        <div class="star-inner-text">
+          CLICK OR TAP<br/><span>TO WATCH</span>
+        </div>
+      </button>
+      <div class="star-cue">
+        <span id="heroStatusDot" class="pulse-dot off-air"></span>
+        <span id="heroStatusText">CLOSED SHOWROOM • OFF AIR</span>
+      </div>
+    </div>
+
+    <!-- 5-STAR QUICK ACCESS BAR -->
+    <div class="quick-access-bar">
+      <div class="quick-access-title">✦ Quick Access Studio Nodes • ioii.io ✦</div>
+      <div class="stars-flex-grid">
+        <button type="button" class="quick-node-btn" data-node="twitch">
+          <svg class="node-star-icon" viewBox="0 0 100 100"><polygon points="50,4 64,36 98,38 72,60 81,94 50,75 19,94 28,60 2,38 36,36" fill="url(#starGrad)" stroke="#fff" stroke-width="2.5"/></svg>
+          <span class="node-label">Watch Live on Twitch</span>
+          <span class="node-sub status-offline">OFFLINE</span>
+        </button>
+
+        <button type="button" class="quick-node-btn" data-node="podium1">
+          <svg class="node-star-icon" viewBox="0 0 100 100"><polygon points="50,4 64,36 98,38 72,60 81,94 50,75 19,94 28,60 2,38 36,36" fill="url(#starGrad)" stroke="#fff" stroke-width="2.5"/></svg>
+          <span class="node-label">Play Contestant 1</span>
+          <span class="node-sub status-offline">OFFLINE</span>
+        </button>
+
+        <button type="button" class="quick-node-btn" data-node="podium2">
+          <svg class="node-star-icon" viewBox="0 0 100 100"><polygon points="50,4 64,36 98,38 72,60 81,94 50,75 19,94 28,60 2,38 36,36" fill="url(#starGrad)" stroke="#fff" stroke-width="2.5"/></svg>
+          <span class="node-label">Play Contestant 2</span>
+          <span class="node-sub status-offline">OFFLINE</span>
+        </button>
+
+        <button type="button" class="quick-node-btn" data-node="voicewall">
+          <svg class="node-star-icon" viewBox="0 0 100 100"><polygon points="50,4 64,36 98,38 72,60 81,94 50,75 19,94 28,60 2,38 36,36" fill="url(#starGrad)" stroke="#fff" stroke-width="2.5"/></svg>
+          <span class="node-label">Watch self-exclusion voice wall</span>
+          <span class="node-sub status-online">ONLINE</span>
+        </button>
+
+        <button type="button" class="quick-node-btn" data-node="audience">
+          <svg class="node-star-icon" viewBox="0 0 100 100"><polygon points="50,4 64,36 98,38 72,60 81,94 50,75 19,94 28,60 2,38 36,36" fill="url(#starGrad)" stroke="#fff" stroke-width="2.5"/></svg>
+          <span class="node-label">Watch as Audience</span>
+          <span class="node-sub status-offline">OFFLINE</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ACTION GATEWAY CARDS -->
+    <div class="portal-grid">
+     
+      <!-- TAB 1: BROADCAST GUIDELINES -->
+      <div class="portal-btn-card card-guidelines" role="button" tabindex="0" data-open-modal="guidelinesModal">
+        <div>
+          <div class="card-icon">📜</div>
+          <div class="card-title">Broadcast Guidelines</div>
+          <p class="card-desc">
+            Our 100% free public pledge, interactive audience experience, chat security &amp; moderation rules, transparency charter, and ioii.io production gateways.
+          </p>
+        </div>
+        <div class="card-action-cue" style="color: var(--gold);">
+          Read Charter <span>&rarr;</span>
+        </div>
+      </div>
+
+      <!-- TAB 2: GAME RULES -->
+      <div class="portal-btn-card card-rules" role="button" tabindex="0" data-open-modal="rulesModal">
+        <div>
+          <div class="card-icon">🎲</div>
+          <div class="card-title">Official Game Rules</div>
+          <p class="card-desc">
+            Master the 20-minute race, the 32-tile international diorama, 30-second lock-in timers, sudden-death tie-breakers, age verification, and the 3-match Grand Champion cap.
+          </p>
+        </div>
+        <div class="card-action-cue" style="color: var(--purple);">
+          View Rulebook <span>&rarr;</span>
+        </div>
+      </div>
+
+      <!-- TAB 3: SELF-EXCLUSION VOICE WALL -->
+      <div class="portal-btn-card card-voicewall" role="button" tabindex="0" data-open-modal="voiceWallModal">
+        <div>
+          <div class="card-icon">🗣️</div>
+          <div class="card-title">Self-Exclusion Voice Wall</div>
+          <p class="card-desc">
+            Share an Unlisted YouTube video link for the Voice Wall—no personal details or image required.
+          </p>
+        </div>
+        <div class="card-action-cue" style="color: var(--orange);">
+          Add Your Voice <span>&rarr;</span>
+        </div>
+      </div>
+
+      <!-- TAB 4: APPLY TO TAKE THE HOT SEAT AS A CONTESTANT -->
+      <div class="portal-btn-card card-contestant" role="button" tabindex="0" data-open-modal="contestantModal">
+        <div>
+          <div class="card-icon">🎙️</div>
+          <div class="card-title">Apply to Take the Hot Seat as a Contestant</div>
+          <p class="card-desc">
+            Apply free at ioii.io as a Person, Pet, or Toy, and compete to raise funding for gambling research and awareness!
+          </p>
+        </div>
+        <div class="card-action-cue" style="color: var(--pink);">
+          Apply for Hot Seat <span>&rarr;</span>
+        </div>
+      </div>
+
+      <!-- TAB 5: CHARITY SHOWCASE FEED -->
+      <div class="portal-btn-card card-charity" role="button" tabindex="0" id="openCharityFeedCard">
+        <div>
+          <div class="card-icon">🎬</div>
+          <div class="card-title">Charity Showcase Feed</div>
+          <p class="card-desc">
+            Explore 3 featured charity clips showcasing harm-prevention and support work—or submit an Unlisted YouTube charity video link.
+          </p>
+        </div>
+        <div class="card-action-cue" style="color: var(--green);">
+          Watch Charity Feed <span>&rarr;</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- PRE-GENERATED EMAIL DRAFT SCREEN (SUBJECT + BODY + COPY/PASTE GUIDE)      -->
+  <!-- ========================================================================= -->
+  <div id="emailDraftModal" class="modal-backdrop">
+    <div class="modal-box border-draft">
+      <button type="button" class="modal-close-btn" id="closeDraftBtn">&times;</button>
+      <div class="badge-pill" style="color:var(--cyan); border-color:var(--cyan);">Copy &amp; Paste Into Email</div>
+      <div class="modal-title" style="color:var(--cyan);">Pre-Generated Subject &amp; Body</div>
+
+      <div class="draft-instruction-banner">
+        <strong>Action Required:</strong> Copy the <strong>Subject</strong> and <strong>Body</strong> below, paste them into a new email, and send it to <strong>smallandgreen25@gmail.com</strong> using the <strong>exact Subject heading</strong> below so Gmail flags it properly. <span id="draftOptionalPhotoNote"></span>
+      </div>
+
+      <div class="draft-block">
+        <div class="draft-field-row">
+          <span class="draft-field-label">Subject (Exact Heading Required for Gmail Filter)</span>
+          <button type="button" class="btn-mini-copy" id="copySubjectBtn">Copy Subject</button>
+        </div>
+        <div id="draftSubjectOutput" class="draft-subject-text"></div>
+
+        <div class="draft-field-row">
+          <span class="draft-field-label">Body (Copy &amp; Paste Into Email)</span>
+          <button type="button" class="btn-mini-copy" id="copyBodyBtn">Copy Body</button>
+        </div>
+        <pre id="draftBodyOutput" class="draft-body-pre"></pre>
+      </div>
+
+      <div id="draftCopyNotice" class="copy-status-tag" style="text-align:center; margin-bottom:8px;"></div>
+
+      <div class="draft-actions-row">
+        <button type="button" class="btn-copy-draft" id="copyBothBtn">📋 Copy Both Subject &amp; Body</button>
+        <button type="button" id="draftContinueBtn" class="btn-draft-done">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- VOICE WALL SCREENING GALLERY MODAL                                      -->
+  <!-- ========================================================================= -->
+  <div id="voiceWallGalleryModal" class="modal-backdrop">
+    <div class="modal-box modal-wall border-voicewall">
+      <button type="button" class="modal-close-btn" data-close-modal="voiceWallGalleryModal">&times;</button>
+      <div class="badge-pill" style="color:var(--orange); border-color:var(--orange);">Live Screening Wall</div>
+      <div class="modal-title" style="color:var(--orange);">Self-Exclusion Voice Wall</div>
+      <div class="modal-sub">Custom HTML canvas clips featuring 2 great submissions and 1 funny not-so-great outtake. New submissions stay in the background verification queue until manually approved.</div>
+
+      <div class="wall-toolbar">
+        <div id="voiceWallCountBadge" style="font-family:monospace; font-size:12px; color:var(--cyan);"></div>
+        <button type="button" class="btn-secondary-outline" id="openVoiceSubmitBtn">+ Submit Another Voice Clip</button>
+      </div>
+
+      <div id="voiceWallBanner" class="wall-banner">
+        Showing sample HTML clips (2 great submissions + 1 funny outtake). Any new form submissions are held in the background queue for your verification before being added here.
+      </div>
+
+      <div id="voiceWallGalleryGrid" class="voice-wall-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- CHARITY SHOWCASE FEED MODAL (3 MADE-UP CHARITIES SHOWCASING WORK)        -->
+  <!-- ========================================================================= -->
+  <div id="charityFeedModal" class="modal-backdrop">
+    <div class="modal-box modal-wall border-charity">
+      <button type="button" class="modal-close-btn" data-close-modal="charityFeedModal">&times;</button>
+      <div class="badge-pill" style="color:var(--green); border-color:var(--green);">Charity Spotlight Feed</div>
+      <div class="modal-title" style="color:var(--green);">Featured Charities Showcase</div>
+      <div class="modal-sub">Sample HTML video clips highlighting 3 made-up charities and their harm-prevention, helpline, and recovery support work.</div>
+
+      <div class="wall-toolbar">
+        <div id="charityFeedCountBadge" style="font-family:monospace; font-size:12px; color:var(--cyan);">3 Featured Charity Clips</div>
+        <button type="button" class="btn-secondary-green" id="openCharitySubmitBtn">+ Submit a Charity Video Link</button>
+      </div>
+
+      <div class="charity-banner">
+        <strong>Charity Showcase Feed:</strong> Preview these 3 sample charity clips demonstrating community outreach, free peer support, and self-exclusion guidance.
+      </div>
+
+      <div id="charityFeedGrid" class="voice-wall-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: QUICK NODE DETAILS                                                 -->
+  <!-- ========================================================================= -->
+  <div id="quickNodeModal" class="modal-backdrop">
+    <div class="modal-box border-node">
+      <button type="button" class="modal-close-btn" data-close-modal="quickNodeModal">&times;</button>
+      <div class="badge-pill" style="color:var(--gold); border-color:var(--gold);">Studio Access Node</div>
+      <div class="modal-title" id="qNodeTitle" style="color:var(--gold);">Node Title</div>
+      <div class="modal-sub" id="qNodeSub" style="color:var(--cyan); font-family:monospace;">Channel Status</div>
+      <div class="guideline-body" id="qNodeDesc" style="font-size:14px;"></div>
+      <button type="button" class="btn-submit-action btn-gold" data-close-modal="quickNodeModal">Back to Production Hub</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: WATCH THE SHOW (LAUNCHED BY GOLDEN STAR)                           -->
+  <!-- ========================================================================= -->
+  <div id="watchModal" class="modal-backdrop">
+    <div class="modal-box modal-wide border-watch">
+      <button type="button" class="modal-close-btn" data-close-modal="watchModal">&times;</button>
+      <div class="badge-pill" style="color:var(--gold); border-color:var(--gold);">Live Broadcast Screening Room</div>
+      <div class="modal-title" style="color:var(--gold);">The Goody Tonight Show — Live Stream</div>
+      <div class="modal-sub">Watch the live 20-minute race, support contestants, and experience the global diorama game show in real time.</div>
+
+      <!-- STREAM VIEWER PORT -->
+      <div class="screen-container">
+        <div class="video-viewport" id="streamViewport">
+          <div class="stream-overlay-top">
+            <div class="live-badge-group">
+              <span id="modalStatusDot" class="pulse-dot off-air"></span>
+              <span id="modalStatusBadge" style="color:#fff; font-weight:bold;">OFF AIR • OFFLINE</span>
+            </div>
+            <div class="live-badge-group" style="color:var(--gold);">
+              <span>⏰ 20:00 MASTER CLOCK</span>
+            </div>
+          </div>
+
+          <div class="broadcast-feed-content">
+            <div class="broadcast-logo">🤖🎲</div>
+            <div class="broadcast-status-title" id="streamHeadline">STUDIO SHOWROOM STANDBY</div>
+            <p class="broadcast-status-desc">
+              Connect to the live WebRTC studio feed or tune into our scheduled streams. <strong>OFFLINE</strong>.
+            </p>
+            <button type="button" class="btn-connect-stream" id="connectStreamBtn">
+              🔊 OFFLINE
+            </button>
+          </div>
+        </div>
+
+        <div class="stream-lower-bar">
+          <div>
+            <span style="color:var(--text-muted);">OFFLINE: </span>
+            <span id="liveViewerCount" class="viewer-counter">142 In Lobby</span>
+          </div>
+          <div class="audience-reaction-bar">
+            <button type="button" class="btn-react" title="Applause" data-emoji="👏">👏</button>
+            <button type="button" class="btn-react" title="Cheer" data-emoji="🎉">🎉</button>
+            <button type="button" class="btn-react" title="Roll" data-emoji="🎲">🎲</button>
+            <button type="button" class="btn-react" title="Genius" data-emoji="💡">💡</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="helpline-ribbon">
+        <strong>Free &amp; Confidential Support:</strong> If you or someone you know is affected by gambling harm, reach out:
+        <strong>UK:</strong> 0808 8020 133 (GamCare) •
+        <strong>US:</strong> 1-800-GAMBLER •
+        <strong>Australia:</strong> 1800 858 858 •
+        <strong>Canada:</strong> ConnexOntario 1-866-531-2600.
+      </div>
+
+      <div class="guideline-body" style="margin-bottom:0;">
+        <h3 style="color:var(--gold);">Broadcast Schedule</h3>
+        <p>• <strong>Preshow:</strong> 8:55 PM (GMT) — Contestant Audio &amp; Video Checks</p>
+        <p>• <strong>Opening Duel:</strong> 9:00 PM (GMT) — 10-Second Dice Duel for First Board Move</p>
+        <p>• <strong>The 20-Minute Race:</strong> 9:02 PM (GMT) — Non-stop statutory trivia across the 14 global self-exclusion jurisdictions</p>
+        <p>• <strong>Voice Wall Showcase:</strong> Featured lived-experience submissions screened live between rounds</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 1: BROADCAST GUIDELINES (PART II CHARTER)                           -->
+  <!-- ========================================================================= -->
+  <div id="guidelinesModal" class="modal-backdrop">
+    <div class="modal-box border-guidelines">
+      <button type="button" class="modal-close-btn" data-close-modal="guidelinesModal">&times;</button>
+      <div class="badge-pill" style="color:var(--gold); border-color:var(--gold);">The Goody Tonight Show (@Goody2nightshow)</div>
+      <div class="modal-title" style="color:var(--gold);">Part II: Official Broadcast Guidelines &amp; Production Charter</div>
+      <div class="modal-sub">Official charter governing public access, audience experience, automated moderation, charity transparency, and studio portals at ioii.io.</div>
+
+      <div class="guideline-body">
+        <h3>1. The 100% Free Public Pledge &amp; Show Mission</h3>
+        <ul class="rules-list">
+          <li><strong>100% Free to Take Part:</strong> The Goody Tonight Show is completely free to apply to, attend, and watch. Contestants, non-profit charities, and audience members do not pay any entry fees, platform tolls, or subscription costs to take part.</li>
+          <li><strong>Free Charity Showcase:</strong> It is free to compete as a contestant and free to feature a charity video on our YouTube/charity page.</li>
+          <li><strong>Purpose &amp; Learning Curve:</strong> We exist solely to educate, raise funding for gambling research, raise awareness, have fun, and test knowledge on global self-exclusion. People who may not have a deep knowledge base on self-exclusion are encouraged to watch the show—you will quickly pick it up, and after watching a few episodes you can submit an application at <strong style="color:var(--cyan);">ioii.io</strong>.</li>
+        </ul>
+
+        <h3>2. The Interactive Audience Experience</h3>
+        <ul class="rules-list">
+          <li><strong>The Digital Limo:</strong> A complimentary digital limousine is provided for all guests to arrive at the venue curbside.</li>
+          <li><strong>Entering the Studio:</strong> When the audience is ready, they can take the elevator or the escalator up to the game show studio, just in time to find their seats and settle in to watch the show.</li>
+          <li><strong>Public Chat Protections:</strong> In order to protect vulnerable audience members, audience communication is strictly restricted to the moderated, public-facing chat feature. Private, unmoderated backchannels between viewers are disabled.</li>
+        </ul>
+
+        <h3>3. Chat Security, Anti-Spam, &amp; Automated Moderation</h3>
+        <ul class="rules-list">
+          <li><strong>New-Viewer Join Delay:</strong> New audience members cannot send a message for the first <strong>30–60 seconds</strong> of joining or re-joining to prevent automated spam raids.</li>
+          <li><strong>3 to 5-Second Message Cooldown:</strong> A mandatory <strong>3 to 5-second cooldown</strong> between messages prevents scripted or rapid-fire spam copy-pastes.</li>
+          <li><strong>Automated Regex Filtering:</strong> Rather than waiting for you to see an offensive message, the host <code>index.html</code> runs an automated client-side regex profanity and slur filter. Inappropriate or offensive comments are flagged, blocked, and deleted before they ever land in the public feed.</li>
+          <li><strong>Zero-Warning Sanctions:</strong> Any audience members or contestants who accidentally or purposefully break our broadcast guidelines will be shadowbanned, muted, or banned from the studio room without prior warning, as expectations are clearly stated in these guidelines.</li>
+        </ul>
+
+        <h3>4. Charity Transparency</h3>
+        <ul class="rules-list">
+          <li><strong>Charity Representatives in the Hot Seat:</strong> Representatives of featured charities are permitted to compete.</li>
+          <li><strong>Mandatory Disclosure:</strong> All affiliations must be acknowledged transparently on air by Goody during player introductions.</li>
+          <li><strong>Charity Video Feature:</strong> When a harm-prevention charity is spotlighted, their mission, resources, and free contact helplines receive a dedicated broadcast showcase on the YouTube/charity page.</li>
+        </ul>
+
+        <h3>5. Access Portals &amp; Production Hub (ioii.io)</h3>
+        <p style="margin-bottom:8px;">
+          All official documentation, application forms, full game show rules, broadcast guidelines, and broadcast gateways are anchored through the primary production hub at <strong style="color:var(--cyan);">ioii.io</strong>:
+        </p>
+        <ul class="rules-list">
+          <li><strong>Live Studio Broadcast (Master Director Console):</strong> Unlocked on the main broadcast screen.</li>
+          <li><strong>Contestant 1 Hot Seat:</strong> Direct companion portal (goody-contestant-1) with synchronized buzzer, dice roller, and WebRTC stage feed.</li>
+          <li><strong>Contestant 2 Hot Seat:</strong> Direct companion portal (goody-contestant-2) with synchronized buzzer, dice roller, and WebRTC stage feed.</li>
+          <li><strong>VIP Audience Portal:</strong> Interactive 3D foyer, limousine cutscene, elevator/escalator access, and communal stream spectator client.</li>
+        </ul>
+      </div>
+
+      <button type="button" class="btn-submit-action btn-gold" data-close-modal="guidelinesModal">I Have Read &amp; Understood</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 2: GAME RULES (PART I COMPLETE 8-SECTION RULEBOOK)                  -->
+  <!-- ========================================================================= -->
+  <div id="rulesModal" class="modal-backdrop">
+    <div class="modal-box border-rules">
+      <button type="button" class="modal-close-btn" data-close-modal="rulesModal">&times;</button>
+      <div class="badge-pill" style="color:var(--purple); border-color:var(--purple);">The Goody Tonight Show (@Goody2nightshow)</div>
+      <div class="modal-title" style="color:var(--purple);">Part I: Official Game Show Rules</div>
+      <div class="modal-sub">Full rules of competition available anytime at <strong>ioii.io</strong>.</div>
+
+      <div class="guideline-body">
+        <h3>1. Match Format &amp; The 20-Minute Master Clock</h3>
+        <ul class="rules-list">
+          <li><strong>The Opening Roll Duel:</strong> Each contestant has a 10-second countdown to roll a virtual die. The higher number claims Turn 1. Identical rolls trigger an immediate re-roll until a starter is determined.</li>
+          <li><strong>The 20-Minute Master Clock:</strong> The main game timer runs continuously from 20:00 the moment Turn 1 begins. If the clock hits 00:00 while a turn is resolving, that turn plays out completely before the game concludes.</li>
+          <li><strong>Turn Movement &amp; 10-Second Dice Timer:</strong> Players have 10 seconds to roll on their turn. If a player fails to roll within the window, an automated roll triggers on their behalf.</li>
+          <li><strong>Board Architecture:</strong> Pawns traverse a 32-tile circular diorama representing 14 global gambling self-exclusion jurisdictions.</li>
+        </ul>
+
+        <h3>2. Trivia Cascades &amp; The "Back-to-Start" Rule</h3>
+        <ul class="rules-list">
+          <li><strong>30-Second Lock-In Clock:</strong> Landing on any numbered tile displays an objective, statutory multiple-choice question focused on international self-exclusion schemes and consumer protection law. Players have 30 seconds to lock in their answer.</li>
+          <li><strong>Correct Answer:</strong> The tile illuminates green, and the pawn locks into place.</li>
+          <li><strong>Incorrect Answer or Timeout:</strong> The tile flashes red, and the pawn is sent directly back to <strong>Tile 0 (START)</strong>.</li>
+        </ul>
+
+        <h3>3. Victory Conditions</h3>
+        <ul class="rules-list">
+          <li><strong>Instant Victory:</strong> The first contestant to successfully land on and secure Tile 32 instantly wins the match.</li>
+          <li><strong>Time Expiration:</strong> If neither player reaches Tile 32 when the 20-minute master clock hits 00:00, the contestant furthest ahead on the board is declared the winner.</li>
+        </ul>
+
+        <h3>4. Sudden-Death Tie-Breakers &amp; Prize Rollovers</h3>
+        <ul class="rules-list">
+          <li><strong>Sudden-Death Trigger:</strong> If the 20-minute game timer runs down to 00:00 and both contestants occupy the exact same position on the board, the match enters a sudden-death tie-breaker.</li>
+          <li><strong>The Sudden-Death Question:</strong> A single statutory tie-breaker question appears simultaneously on both contestants' screens. The first player to buzz in and enter an answer locks in the decisive outcome:
+            <ul>
+              <li><strong>Correct Answer:</strong> The buzzing player wins the match immediately.</li>
+              <li><strong>Incorrect Answer or Timeout:</strong> The buzzing player defaults, and victory is automatically awarded to their opponent.</li>
+              <li><strong>Both Answer Incorrectly:</strong> In the event of a tie-breaker question where both contestants answer incorrectly, nobody wins.</li>
+            </ul>
+          </li>
+          <li><strong>Double Zero Rollover:</strong> If both contestants conclude the 20-minute match tied at Tile 0 (START), nobody wins and tonight's prize automatically rolls over into the jackpot for the very next broadcast.</li>
+        </ul>
+
+        <h3>5. Technical Interruptions &amp; Disconnection Protocols</h3>
+        <ul class="rules-list">
+          <li><strong>Intermission:</strong> If a contestant disconnects from the game, the show pauses immediately into an intermission screen while technical recovery is attempted to reconnect that person.</li>
+          <li><strong>Successful Reconnection:</strong> If the contestant reconnects, the game resumes from the exact tile positions, timers, and score states at the moment of disconnection; the board never restarts.</li>
+          <li><strong>Replacement Contestants:</strong> If we cannot reconnect the disconnected contestant, we seek a standby replacement. The replacement contestant takes the place of the previous contestant from the exact same board position without restarting the game.</li>
+          <li><strong>Unresolved Single Disconnection:</strong> If a disconnected player cannot reconnect and an alternate replacement cannot be found, the remaining connected contestant chooses between two options:
+            <ul>
+              <li><strong>Go it alone:</strong> Continue racing against the board and the remaining master clock.</li>
+              <li><strong>Challenge Goody:</strong> Play the remainder of the board head-to-head against the robotic host.</li>
+            </ul>
+          </li>
+          <li><strong>Double Disconnection (Intermission &amp; Failsafe):</strong> If both contestants disconnect, the show goes to intermission while seeking two replacements. If replacements cannot be found, the match ends (Game Over), until the next episode.</li>
+        </ul>
+
+        <h3>6. Age Verification &amp; Eligibility</h3>
+        <ul class="rules-list">
+          <li>Contestants must look/appear to be over the age of 25 to play without additional age verification.</li>
+          <li><strong>DO NOT ATTACH OR SEND ID BY EMAIL:</strong> Under no circumstances should any applicant attach or send government-issued photo ID in any email.</li>
+          <li>If an applicant looks under the age of 25, government-issued photo ID confirming they are at least 18 years of age (UK standard)—or 21+ for international participants residing in jurisdictions where legal maturity or gambling self-exclusion legislation demands it—will only ever be briefly flashed on camera during a later verification stage of the application process.</li>
+        </ul>
+
+        <h3>7. Winner Stays On (The 3-Match Grand Champion Cap)</h3>
+        <ul class="rules-list">
+          <li><strong>Title Defense:</strong> The winner of each broadcast earns the option (right of first refusal) to return as the Defending Champion on the next live show to face a fresh challenger.</li>
+          <li><strong>Voluntary Participation:</strong> Returning is entirely optional.</li>
+          <li><strong>The 3-Match Cap:</strong> To keep the casting queue moving and grant worldwide applicants at <strong style="color:var(--cyan);">ioii.io</strong> fair access to the stage, no player may compete in more than three consecutive broadcasts.</li>
+          <li><strong>Grand Champion Retirement:</strong> A contestant who wins three matches in a row is crowned a 3-show-in-a-row winner and officially retires undefeated as an honored <strong>Goody Grand Champion</strong>, vacating both hot seats for two new contenders on the following broadcast.</li>
+        </ul>
+      </div>
+
+      <button type="button" class="btn-submit-action btn-purple" data-close-modal="rulesModal">Back to Production Hub</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 3: SELF-EXCLUSION VOICE WALL (UNLISTED YOUTUBE ONLY)              -->
+  <!-- ========================================================================= -->
+  <div id="voiceWallModal" class="modal-backdrop">
+    <div class="modal-box border-voicewall">
+      <button type="button" class="modal-close-btn" data-close-modal="voiceWallModal">&times;</button>
+      <div class="badge-pill" style="color:var(--orange); border-color:var(--orange);">Lived Experience Wall</div>
+      <div class="modal-title" style="color:var(--orange);">Add Your Voice to the Wall</div>
+      <div class="modal-sub">No personal details or images needed—just share your Unlisted YouTube video link. Submitting opens a screen with your pre-generated Subject and Body to copy and paste into an email to <strong>smallandgreen25@gmail.com</strong>.</div>
+
+      <div class="guardrail-strip">
+        🛡️ Guardrails Active: YouTube links only (youtube.com / youtu.be) • 60s anti-spam cooldown • Manual review before airing.
+      </div>
+
+      <div style="margin-bottom: 14px;">
+        <button type="button" class="btn-secondary-outline" id="viewVoiceWallClipsBtn">View Voice Wall Clips &rarr;</button>
+      </div>
+
+      <form id="voiceWallForm">
+        <div class="form-group">
+          <label for="voiceYtInput">Unlisted YouTube Video Link *</label>
+          <input id="voiceYtInput" type="url" name="unlistedYoutubeUrl" placeholder="https://youtu.be/... or https://www.youtube.com/watch?v=..." required />
+        </div>
+
+        <div class="checkbox-wrap">
+          <input type="checkbox" required />
+          <span>I confirm this is an Unlisted YouTube link I want to share for review and potential inclusion on the Self-Exclusion Voice Wall.</span>
+        </div>
+
+        <button type="submit" class="btn-submit-action btn-orange">Generate Subject &amp; Body</button>
+        <div id="voiceWallError" class="error-alert"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 4: APPLY TO TAKE THE HOT SEAT AS A CONTESTANT                       -->
+  <!-- ========================================================================= -->
+  <div id="contestantModal" class="modal-backdrop">
+    <div class="modal-box border-contestant">
+      <button type="button" class="modal-close-btn" data-close-modal="contestantModal">&times;</button>
+      <div class="badge-pill" style="color:var(--pink); border-color:var(--pink);">Open Casting Call • ioii.io</div>
+      <div class="modal-title" style="color:var(--pink);">Apply to Take the Hot Seat as a Contestant</div>
+      <div class="modal-sub">Free to apply at <strong>ioii.io</strong>! Choose Person, Pet, or Toy, fill in the details, and after submitting a screen opens with your pre-generated Subject and Body to copy and paste into an email to <strong>smallandgreen25@gmail.com</strong> (you can attach a photo in your email if you want).</div>
+
+      <div class="guardrail-strip">
+        🛡️ Guardrails Active: YouTube links only • 60s anti-spam cooldown • Manual screening before live play.
+      </div>
+
+      <!-- ENTER PET / ENTER TOY / ENTER AS PERSON SELECTOR -->
+      <div class="entry-mode-box">
+        <div class="entry-mode-title">🎭 Choose Your Hot Seat Entry</div>
+        <div class="entry-mode-sub">Who—or what—is stepping into the spotlight on the 32-tile board?</div>
+        <input type="hidden" id="entryModeInput" name="entryMode" form="contestantForm" value="PERSON" />
+        <div class="entry-mode-grid">
+          <button type="button" class="entry-mode-btn active" id="mode-btn-PERSON" data-mode="PERSON">
+            <span class="entry-mode-emoji">🙋</span>
+            <span>Enter as Person</span>
+          </button>
+          <button type="button" class="entry-mode-btn" id="mode-btn-PET" data-mode="PET">
+            <span class="entry-mode-emoji">🐾</span>
+            <span>Enter Pet</span>
+          </button>
+          <button type="button" class="entry-mode-btn" id="mode-btn-TOY" data-mode="TOY">
+            <span class="entry-mode-emoji">🧸</span>
+            <span>Enter Toy</span>
+          </button>
+        </div>
+        <div id="entryModeNote" class="entry-mode-note">
+          Person Entry: You're taking the hot seat yourself (18+ UK / 21+ applicable international jurisdictions; ID flashed on camera if looking under 25).
+        </div>
+      </div>
+
+      <form id="contestantForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label id="cNameLabel" for="cNameInput">First Name / Stage Name *</label>
+            <input type="text" id="cNameInput" name="name" placeholder="e.g. Jake, Sarah, Alex" required />
+          </div>
+          <div class="form-group">
+            <label id="cHandlerLabel" for="cEmailInput">Email Address *</label>
+            <input type="email" id="cEmailInput" name="email" placeholder="you@domain.com" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label id="cAgeLabel" for="cAge">Your Age (Years) *</label>
+            <input type="number" id="cAge" name="age" min="18" max="110" placeholder="e.g. 24" required />
+          </div>
+          <div class="form-group">
+            <label id="cJurisdictionLabel" for="cJurisdiction">Your Country / Region *</label>
+            <select name="jurisdiction" id="cJurisdiction" required>
+              <option value="">-- Select Country / Region --</option>
+              <option value="INTL" data-age="18">🌍 International / Anywhere Else</option>
+              <optgroup label="Recognized Show Jurisdictions">
+                <option value="UK" data-age="18">United Kingdom (18+)</option>
+                <option value="DE" data-age="18">Germany (18+)</option>
+                <option value="BE" data-age="21">Belgium (21+)</option>
+                <option value="DK" data-age="18">Denmark (18+)</option>
+                <option value="NL" data-age="18">Netherlands (18+)</option>
+                <option value="ES" data-age="18">Spain (18+)</option>
+                <option value="SE" data-age="18">Sweden (18+)</option>
+                <option value="FR" data-age="18">France (18+)</option>
+                <option value="AU" data-age="18">Australia (18+)</option>
+                <option value="IT" data-age="18">Italy (18+)</option>
+                <option value="CA_ON" data-age="19">Canada - Ontario (19+)</option>
+                <option value="US" data-age="21">United States (21+)</option>
+                <option value="BR" data-age="18">Brazil (18+)</option>
+                <option value="NG" data-age="18">Nigeria (18+)</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="cYtInput">Unlisted YouTube Video Link (Optional)</label>
+          <input type="url" id="cYtInput" name="unlistedYoutubeUrl" placeholder="https://youtu.be/... or https://www.youtube.com/watch?v=..." />
+        </div>
+
+        <div class="checkbox-wrap">
+          <input type="checkbox" required />
+          <span id="cConsentText">I confirm the human entrant/handler meets the minimum legal age requirement and is ready for the hot seat!</span>
+        </div>
+
+        <button type="submit" class="btn-submit-action btn-pink">Submit Application &amp; Generate Subject/Body</button>
+        <div id="contestantError" class="error-alert"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 6: CHARITY VIDEO SUBMISSION FORM (UNLISTED YOUTUBE ONLY)            -->
+  <!-- ========================================================================= -->
+  <div id="charityModal" class="modal-backdrop">
+    <div class="modal-box border-charity">
+      <button type="button" class="modal-close-btn" data-close-modal="charityModal">&times;</button>
+      <div class="badge-pill" style="color:var(--green); border-color:var(--green);">Worldwide On-Air Feature</div>
+      <div class="modal-title" style="color:var(--green);">Submit a Charity Video Link</div>
+      <div class="modal-sub">No organization details or images needed—just share an Unlisted YouTube video link(s). Submitting opens a screen with your pre-generated Subject and Body to copy and paste into an email to <strong>smallandgreen25@gmail.com</strong>.</div>
+
+      <div class="guardrail-strip">
+        🛡️ Guardrails Active: YouTube links only (youtube.com / youtu.be) • 60s anti-spam cooldown • Manual verification.
+      </div>
+
+      <form id="charityForm">
+        <div class="form-group">
+          <label for="charityYtInput">Unlisted YouTube Video Link *</label>
+          <input id="charityYtInput" type="url" name="unlistedYoutubeUrl" placeholder="https://youtu.be/... or https://www.youtube.com/watch?v=..." required />
+        </div>
+
+        <div class="form-group">
+          <label for="charityExtraYtInput">Additional Unlisted YouTube Link (Optional)</label>
+          <input id="charityExtraYtInput" type="url" name="extraYoutubeUrl" placeholder="https://youtu.be/... (optional second link)" />
+        </div>
+
+        <div class="checkbox-wrap">
+          <input type="checkbox" required />
+          <span>I confirm the linked video is set to Unlisted on YouTube and grant permission to watch and feature it on the show and YouTube/charity page free of charge.</span>
+        </div>
+
+        <button type="submit" class="btn-submit-action btn-green">Generate Charity Subject &amp; Body</button>
+        <div id="charityError" class="error-alert"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const IS_SHOW_LIVE = false;
+    const TARGET_EMAIL = 'smallandgreen25@gmail.com';
+    const SUBMISSION_COOLDOWN_MS = 60 * 1000;
+    let lastSubmissionAt = 0;
+    let pendingAfterDraftAction = null;
+
+    const VERIFIED_WALL_CLIPS = [
+      {
+        id: 'clip-good-1',
+        kind: 'good',
+        badge: 'GREAT SUBMISSION',
+        jurisdiction: 'UK • GAMSTOP',
+        title: 'Day 180: Why Cooling-Off Periods Matter',
+        durationSec: 12,
+        accent: '#39ff14',
+        lines: [
+          '"GAMSTOP gave me breathing room',
+          'when impulse hit at 2 AM."',
+          '— Callum M., Manchester'
+        ],
+        summary: 'Clear, grounded reflection on how a multi-year self-exclusion break helped rebuild routine and savings.'
+      },
+      {
+        id: 'clip-good-2',
+        kind: 'good',
+        badge: 'GREAT SUBMISSION',
+        jurisdiction: 'NL • CRUKS',
+        title: 'Knowing the Rules Before You Travel',
+        durationSec: 12,
+        accent: '#00f0ff',
+        lines: [
+          '"Every country handles registers',
+          'differently—learn your local law."',
+          '— Nadia V., Utrecht'
+        ],
+        summary: 'Practical, well-structured clip comparing registration steps and support contacts across borders.'
+      },
+      {
+        id: 'clip-funny-3',
+        kind: 'funny',
+        badge: 'NOT SO GREAT • FUNNY OUTTAKE',
+        jurisdiction: 'UK • ACCIDENTAL MUTE',
+        title: '90 Seconds of Whispering to a Lamp',
+        durationSec: 12,
+        accent: '#ff7675',
+        lines: [
+          '"Is this mic on? Hello??"',
+          '[Talking to a desk lamp for 90s]',
+          '"...oh. The lens cap was on too."'
+        ],
+        summary: 'Funny not-so-great attempt: filmed upside-down, talked into a lamp, and forgot to unmute—kept as a blooper!'
+      }
+    ];
+
+    const SHOWCASE_CHARITY_CLIPS = [
+      {
+        id: 'charity-1',
+        kind: 'charity',
+        badge: 'CHARITY WORK • HELPLINE',
+        jurisdiction: 'CLEARPATH SUPPORT (SAMPLE)',
+        title: '24/7 Free Peer Chat & Family Guidance',
+        durationSec: 12,
+        accent: '#39ff14',
+        lines: [
+          'Free confidential chat for anyone',
+          'navigating exclusion & recovery.',
+          'ClearPath Support • 24/7 Outreach'
+        ],
+        summary: 'Showcasing peer-led listening sessions, family toolkits, and free signposting to self-exclusion registers.'
+      },
+      {
+        id: 'charity-2',
+        kind: 'charity',
+        badge: 'CHARITY WORK • YOUTH & TECH',
+        jurisdiction: 'SAFEPLAY FOUNDATION (SAMPLE)',
+        title: 'Digital Blocking Workshops & Schools',
+        durationSec: 12,
+        accent: '#00f0ff',
+        lines: [
+          'Practical device-level blocking',
+          'and early harm-prevention education.',
+          'SafePlay Foundation • Community Labs'
+        ],
+        summary: 'Highlighting free workshops that help households set up device and banking blocks before habits escalate.'
+      },
+      {
+        id: 'charity-3',
+        kind: 'charity',
+        badge: 'CHARITY WORK • RESEARCH',
+        jurisdiction: 'OPENGUARD RESEARCH (SAMPLE)',
+        title: 'Cross-Border Exclusion Data & Reform',
+        durationSec: 12,
+        accent: '#ffda66',
+        lines: [
+          'Publishing plain-English guides on',
+          'international self-exclusion rules.',
+          'OpenGuard Research • Public Briefs'
+        ],
+        summary: 'Showcasing independent research comparing self-exclusion coverage gaps and consumer protections worldwide.'
+      }
+    ];
+
+    const QUICK_NODES = {
+      twitch: {
+        title: 'Watch Live on Twitch',
+        sub: 'Recommended • Official Stream Channel',
+        desc: 'Tune into our primary Twitch broadcast feed for live interactive chat, host spotlights, and the 20-minute race.'
+      },
+      podium1: {
+        title: 'Play Contestant 1',
+        sub: 'Podium 1 • Direct Companion Portal',
+        desc: 'Direct contestant gateway (goody-contestant-1) featuring synchronized buzzer lock-in, virtual dice roller, and WebRTC stage feed.'
+      },
+      podium2: {
+        title: 'Play Contestant 2',
+        sub: 'Podium 2 • Direct Companion Portal',
+        desc: 'Direct contestant gateway (goody-contestant-2) featuring synchronized buzzer lock-in, virtual dice roller, and WebRTC stage feed.'
+      },
+      audience: {
+        title: 'Watch as Audience',
+        sub: 'VIP Spectator Feed • Interactive Foyer',
+        desc: 'Arrive via the complimentary Digital Limousine, and take the elevator or escalator up to the game show studio bleachers.'
+      }
+    };
+
+    const canvasPlayers = {};
+    let playerRafId = null;
+    let lastRafTime = null;
+
+    function applyStatusColors() {
+      document.querySelectorAll('.node-sub, .status-text').forEach(el => {
+        const txt = el.textContent.trim().toUpperCase();
+        if (txt === 'OFFLINE') {
+          el.classList.add('status-offline');
+          el.classList.remove('status-online');
+        } else if (txt === 'ONLINE') {
+          el.classList.add('status-online');
+          el.classList.remove('status-offline');
+        }
+      });
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('is-open');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('is-open');
+      if (id === 'voiceWallGalleryModal' || id === 'charityFeedModal') {
+        pauseAllHtmlVideos();
+      }
+    }
+
+    function syncBroadcastStatus(isLive) {
+      const heroDot = document.getElementById('heroStatusDot');
+      const heroText = document.getElementById('heroStatusText');
+      const modalDot = document.getElementById('modalStatusDot');
+      const modalBadge = document.getElementById('modalStatusBadge');
+      const headline = document.getElementById('streamHeadline');
+
+      if (isLive) {
+        heroDot.classList.remove('off-air');
+        modalDot.classList.remove('off-air');
+        heroText.textContent = 'LIVE SHOWROOM • OFF AIR';
+        modalBadge.textContent = 'OFF AIR • STANDBY';
+        headline.textContent = 'BROADCAST TRANSMISSION UNACTIVE';
+      } else {
+        heroDot.classList.add('off-air');
+        modalDot.classList.add('off-air');
+        heroText.textContent = 'CLOSED SHOWROOM • OFF AIR';
+        modalBadge.textContent = 'OFF AIR • STANDBY';
+        headline.textContent = 'STUDIO SHOWROOM STANDBY';
+      }
+    }
+
+    function isValidYouTubeUrl(rawUrl) {
+      if (!rawUrl || !rawUrl.trim()) return true;
+      try {
+        const parsed = new URL(rawUrl.trim());
+        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
+        const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
+        return host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtu.be';
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function showFormError(errorId, message) {
+      const el = document.getElementById(errorId);
+      if (!el) return;
+      el.textContent = '⚠️ ' + message;
+      el.style.display = 'block';
+    }
+
+    function clearFormError(errorId) {
+      const el = document.getElementById(errorId);
+      if (!el) return;
+      el.textContent = '';
+      el.style.display = 'none';
+    }
+
+    function validateSubmissionGuardrails(form, errorId) {
+      clearFormError(errorId);
+
+      const now = Date.now();
+      const elapsed = now - lastSubmissionAt;
+      if (lastSubmissionAt > 0 && elapsed < SUBMISSION_COOLDOWN_MS) {
+        const waitSec = Math.ceil((SUBMISSION_COOLDOWN_MS - elapsed) / 1000);
+        showFormError(errorId, 'Please wait ' + waitSec + 's before sending another submission.');
+        return false;
+      }
+
+      const ytPrimary = form.querySelector('input[name="unlistedYoutubeUrl"]')?.value || '';
+      const ytExtra = form.querySelector('input[name="extraYoutubeUrl"]')?.value || '';
+      if (!isValidYouTubeUrl(ytPrimary) || !isValidYouTubeUrl(ytExtra)) {
+        showFormError(errorId, 'Please enter a valid YouTube link (youtube.com or youtu.be only).');
+        return false;
+      }
+
+      return true;
+    }
+
+    function selectEntryMode(mode) {
+      const hiddenInput = document.getElementById('entryModeInput');
+      if (hiddenInput) hiddenInput.value = mode;
+
+      ['PERSON', 'PET', 'TOY'].forEach(m => {
+        const btn = document.getElementById('mode-btn-' + m);
+        if (btn) btn.classList.toggle('active', m === mode);
+      });
+
+      const nameLabel = document.getElementById('cNameLabel');
+      const nameInput = document.getElementById('cNameInput');
+      const ageLabel = document.getElementById('cAgeLabel');
+      const ageInput = document.getElementById('cAge');
+      const noteEl = document.getElementById('entryModeNote');
+
+      if (mode === 'PET') {
+        nameLabel.textContent = 'Pet’s Name & Title *';
+        nameInput.placeholder = 'e.g. Barnaby the Wonder Pug';
+        ageLabel.textContent = 'Pet’s Age (Years) *';
+        ageInput.placeholder = 'e.g. 4';
+        noteEl.textContent = 'Pet Entry: Human handler must meet minimum legal age (18+ UK / 21+ applicable international zones; ID flashed on camera if looking under 25).';
+      } else if (mode === 'TOY') {
+        nameLabel.textContent = 'Toy’s Name *';
+        nameInput.placeholder = 'e.g. Captain Squeaks, Sir Blocks-a-Lot';
+        ageLabel.textContent = 'Toy’s Age (Years Since Debut) *';
+        ageInput.placeholder = 'e.g. 12';
+        noteEl.textContent = 'Toy Entry: Human operator must meet minimum legal age (18+ UK / 21+ applicable international zones; ID flashed on camera if looking under 25).';
+      } else {
+        nameLabel.textContent = 'First Name / Stage Name *';
+        nameInput.placeholder = 'e.g. Jake, Sarah, Alex';
+        ageLabel.textContent = 'Your Age (Years) *';
+        ageInput.placeholder = 'e.g. 24';
+        noteEl.textContent = 'Person Entry: You\'re taking the hot seat yourself (18+ UK / 21+ applicable international jurisdictions; ID flashed on camera if looking under 25).';
+      }
+    }
+
+    function enforceContestantAgeGate() {
+      const select = document.getElementById('cJurisdiction');
+      const ageInput = document.getElementById('cAge');
+      const opt = select.options[select.selectedIndex];
+      if (!opt || !opt.dataset.age) return;
+
+      const min = parseInt(opt.dataset.age, 10);
+      ageInput.min = min;
+
+      if (ageInput.value && parseInt(ageInput.value, 10) < min) {
+        ageInput.setCustomValidity('Minimum legal age for ' + opt.text + ' is ' + min + '.');
+      } else {
+        ageInput.setCustomValidity('');
+      }
+    }
+
+    function buildDraftSubjectAndBody(subjectLabel, data) {
+      const links = [data.unlistedYoutubeUrl, data.extraYoutubeUrl].filter(Boolean);
+      const subject = 'The Goody Tonight Show — ' + subjectLabel;
+      const bodyLines = [
+        'To: ' + TARGET_EMAIL,
+        'Subject: ' + subject,
+        '',
+        'Submission Type: ' + subjectLabel,
+        'Submitted: ' + data.timestamp
+      ];
+
+      if (data.entryMode) bodyLines.push('Entry Mode: ' + data.entryMode);
+      if (data.name) bodyLines.push('Name: ' + data.name);
+      if (data.email) bodyLines.push('Email: ' + data.email);
+      if (data.age) bodyLines.push('Age: ' + data.age);
+      if (data.jurisdiction) bodyLines.push('Jurisdiction: ' + data.jurisdiction);
+      if (links.length) {
+        bodyLines.push('Unlisted YouTube Link(s):');
+        links.forEach(u => bodyLines.push(u));
+      }
+
+      return { subject, body: bodyLines.join('\n') };
+    }
+
+    function openDraftScreen(subject, body, afterAction) {
+      pendingAfterDraftAction = afterAction || null;
+      document.getElementById('draftSubjectOutput').textContent = subject;
+      document.getElementById('draftBodyOutput').textContent = body;
+      document.getElementById('draftCopyNotice').textContent = '';
+
+      const photoNote = document.getElementById('draftOptionalPhotoNote');
+      if (photoNote) {
+        photoNote.textContent = afterAction === 'contestant'
+          ? 'If you want to include a photo, you can attach it in your email when sending.'
+          : '';
+      }
+
+      document.getElementById('draftContinueBtn').textContent = afterAction === 'voicewall'
+        ? 'Continue to Voice Wall →'
+        : 'Done';
+      openModal('emailDraftModal');
+    }
+
+    function closeDraftScreen() {
+      closeModal('emailDraftModal');
+      const action = pendingAfterDraftAction;
+      pendingAfterDraftAction = null;
+      if (action === 'voicewall') {
+        openVoiceWallGallery(true);
+      }
+    }
+
+    function copyToClipboard(text, message) {
+      const notice = document.getElementById('draftCopyNotice');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          notice.style.color = 'var(--green)';
+          notice.textContent = '✔ ' + message;
+        }).catch(() => {
+          notice.style.color = 'var(--gold)';
+          notice.textContent = 'Select and copy the text manually.';
+        });
+      } else {
+        notice.style.color = 'var(--gold)';
+        notice.textContent = 'Select and copy the text manually.';
+      }
+    }
+
+    function recordAndBuildDraft(form, storageKey, subjectLabel) {
+      lastSubmissionAt = Date.now();
+      const data = {};
+      const formData = new FormData(form);
+      formData.forEach((val, key) => {
+        data[key] = val;
+      });
+      if (form.id === 'contestantForm') {
+        data.entryMode = document.getElementById('entryModeInput')?.value || 'PERSON';
+      }
+      data.status = 'pending_verification';
+      data.timestamp = new Date().toISOString();
+
+      try {
+        const existing = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        existing.push(data);
+        localStorage.setItem(storageKey, JSON.stringify(existing));
+      } catch (err) {
+        // Ignore storage quota/sandbox issues
+      }
+
+      return buildDraftSubjectAndBody(subjectLabel, data);
+    }
+
+    function pauseAllHtmlVideos() {
+      Object.values(canvasPlayers).forEach(p => {
+        p.playing = false;
+        if (p.btn) p.btn.textContent = '▶ Play';
+      });
+    }
+
+    function toggleHtmlVideo(clipId) {
+      const target = canvasPlayers[clipId];
+      if (!target) return;
+
+      const willPlay = !target.playing;
+      pauseAllHtmlVideos();
+
+      if (willPlay) {
+        target.playing = true;
+        if (target.btn) target.btn.textContent = '❚❚ Pause';
+        lastRafTime = performance.now();
+        ensureVideoLoop();
+      }
+    }
+
+    function ensureVideoLoop() {
+      if (playerRafId) return;
+      const step = (now) => {
+        const dt = lastRafTime ? Math.min((now - lastRafTime) / 1000, 0.1) : 0.016;
+        lastRafTime = now;
+
+        let anyPlaying = false;
+        Object.values(canvasPlayers).forEach(p => {
+          if (p.playing) {
+            anyPlaying = true;
+            p.elapsed += dt;
+            if (p.elapsed >= p.clip.durationSec) {
+              p.elapsed = 0;
+            }
+            drawHtmlClipFrame(p);
+            updateClipTimecode(p);
+          }
+        });
+
+        if (anyPlaying) {
+          playerRafId = requestAnimationFrame(step);
+        } else {
+          playerRafId = null;
+          lastRafTime = null;
+        }
+      };
+      playerRafId = requestAnimationFrame(step);
+    }
+
+    function updateClipTimecode(player) {
+      if (!player.timeEl) return;
+      const cur = Math.floor(player.elapsed);
+      const tot = player.clip.durationSec;
+      player.timeEl.textContent = '0:' + String(cur).padStart(2, '0') + ' / 0:' + String(tot).padStart(2, '0');
+    }
+
+    function drawHtmlClipFrame(player) {
+      const { canvas, clip, elapsed } = player;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      const t = elapsed;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+      if (clip.kind === 'funny') {
+        bgGrad.addColorStop(0, '#2a0916');
+        bgGrad.addColorStop(1, '#0b0414');
+      } else if (clip.kind === 'charity') {
+        bgGrad.addColorStop(0, '#072419');
+        bgGrad.addColorStop(1, '#060312');
+      } else {
+        bgGrad.addColorStop(0, '#16082c');
+        bgGrad.addColorStop(1, '#060312');
+      }
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.save();
+      if (clip.kind === 'funny') {
+        const wobble = player.playing ? Math.sin(t * 14) * 4 : 0;
+        ctx.translate(w * 0.5 + wobble, h * 0.34);
+        ctx.strokeStyle = '#ffda66';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(0, 26);
+        ctx.lineTo(0, 0);
+        ctx.lineTo(-14, -12);
+        ctx.stroke();
+        ctx.fillStyle = '#ff9f43';
+        ctx.beginPath();
+        ctx.moveTo(-26, -10);
+        ctx.lineTo(-2, -10);
+        ctx.lineTo(-8, -24);
+        ctx.lineTo(-20, -24);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(255, 118, 117, 0.25)';
+        ctx.fillRect(24, -22, 64, 22);
+        ctx.fillStyle = '#ff7675';
+        ctx.font = 'bold 11px monospace';
+        ctx.fillText('🔇 MUTED', 30, -7);
+      } else if (clip.kind === 'charity') {
+        const pulse = player.playing ? 1 + Math.sin(t * 5) * 0.12 : 1;
+        ctx.translate(w * 0.5, h * 0.34);
+        ctx.scale(pulse, pulse);
+        ctx.fillStyle = clip.accent;
+        ctx.beginPath();
+        ctx.arc(0, 0, 16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#07020d';
+        ctx.font = '900 16px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('♥', 0, 1);
+      } else {
+        const barCount = 11;
+        const barW = 6;
+        const gap = 5;
+        const startX = (w - (barCount * (barW + gap) - gap)) / 2;
+        const baseY = h * 0.34;
+        for (let i = 0; i < barCount; i++) {
+          const amp = player.playing
+            ? 8 + Math.abs(Math.sin(t * 6 + i * 0.7)) * 22
+            : 8 + Math.sin(i * 0.9) * 5;
+          ctx.fillStyle = clip.accent;
+          ctx.fillRect(startX + i * (barW + gap), baseY - amp / 2, barW, amp);
+        }
+      }
+      ctx.restore();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 13px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillText(clip.lines[0], w / 2, h * 0.61);
+
+      ctx.fillStyle = clip.accent;
+      ctx.font = 'bold 12.5px sans-serif';
+      ctx.fillText(clip.lines[1], w / 2, h * 0.73);
+
+      ctx.fillStyle = '#d1c4e9';
+      ctx.font = '11px monospace';
+      ctx.fillText(clip.lines[2], w / 2, h * 0.84);
+
+      const progress = Math.min(elapsed / clip.durationSec, 1);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
+      ctx.fillRect(0, h - 4, w, 4);
+      ctx.fillStyle = clip.accent;
+      ctx.fillRect(0, h - 4, w * progress, 4);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[char]));
+    }
+
+    function mountClipCards(grid, clips) {
+      if (!grid) return;
+      grid.innerHTML = clips.map(clip => {
+        const tagClass = clip.kind === 'funny'
+          ? 'funny-tag'
+          : (clip.kind === 'charity' ? 'charity-tag' : 'good-tag');
+        const cardClass = clip.kind === 'funny'
+          ? 'voice-clip-card funny-card'
+          : (clip.kind === 'charity' ? 'voice-clip-card charity-card' : 'voice-clip-card');
+        return (
+          '<article class="' + cardClass + '">' +
+            '<div class="html-video-player">' +
+              '<canvas id="canvas-' + escapeHtml(clip.id) + '" width="320" height="180"></canvas>' +
+              '<div class="html-video-controls">' +
+                '<button type="button" class="video-play-btn" id="btn-' + escapeHtml(clip.id) + '" data-clip-id="' + escapeHtml(clip.id) + '">▶ Play</button>' +
+                '<span class="video-timecode" id="time-' + escapeHtml(clip.id) + '">0:00 / 0:' + String(clip.durationSec).padStart(2, '0') + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="voice-clip-body">' +
+              '<div class="voice-clip-meta">' +
+                '<span class="clip-tag ' + tagClass + '">' + escapeHtml(clip.badge) + '</span>' +
+                '<span class="clip-tag">' + escapeHtml(clip.jurisdiction) + '</span>' +
+              '</div>' +
+              '<div class="voice-clip-title">' + escapeHtml(clip.title) + '</div>' +
+              '<p class="voice-clip-summary">' + escapeHtml(clip.summary) + '</p>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+
+      clips.forEach(clip => {
+        const canvas = document.getElementById('canvas-' + clip.id);
+        const btn = document.getElementById('btn-' + clip.id);
+        const timeEl = document.getElementById('time-' + clip.id);
+        if (btn) {
+          btn.addEventListener('click', () => toggleHtmlVideo(clip.id));
+        }
+        if (canvas) {
+          const player = {
+            clip,
+            canvas,
+            btn,
+            timeEl,
+            playing: false,
+            elapsed: 0
+          };
+          canvasPlayers[clip.id] = player;
+          drawHtmlClipFrame(player);
+          updateClipTimecode(player);
+        }
+      });
+    }
+
+    function renderActiveGallery() {
+      pauseAllHtmlVideos();
+      Object.keys(canvasPlayers).forEach(k => delete canvasPlayers[k]);
+
+      const voiceGrid = document.getElementById('voiceWallGalleryGrid');
+      const charityGrid = document.getElementById('charityFeedGrid');
+      const countBadge = document.getElementById('voiceWallCountBadge');
+
+      let pendingCount = 0;
+      try {
+        pendingCount = JSON.parse(localStorage.getItem('goody_voicewall') || '[]').length;
+      } catch (err) {}
+
+      if (countBadge) {
+        countBadge.textContent = VERIFIED_WALL_CLIPS.length + ' Wall Clips (2 Great + 1 Funny) • ' + pendingCount + ' In Verification Queue';
+      }
+
+      if (document.getElementById('voiceWallGalleryModal')?.classList.contains('is-open')) {
+        mountClipCards(voiceGrid, VERIFIED_WALL_CLIPS);
+      }
+      if (document.getElementById('charityFeedModal')?.classList.contains('is-open')) {
+        mountClipCards(charityGrid, SHOWCASE_CHARITY_CLIPS);
+      }
+    }
+
+    function openVoiceWallGallery(justSubmitted) {
+      const banner = document.getElementById('voiceWallBanner');
+      if (banner) {
+        banner.innerHTML = justSubmitted
+          ? '<strong>Submission logged for verification!</strong> Your entry was not added to the wall—only verified clips appear here. Below are 2 great sample submissions and 1 funny not-so-great clip.'
+          : 'Showing sample HTML clips (2 great submissions + 1 funny outtake). Any new form submissions are held in the background queue for your verification before being added here.';
+      }
+      openModal('voiceWallGalleryModal');
+      renderActiveGallery();
+    }
+
+    function openCharityFeedGallery() {
+      openModal('charityFeedModal');
+      renderActiveGallery();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyStatusColors();
+      syncBroadcastStatus(IS_SHOW_LIVE);
+
+      document.getElementById('starHeroTrigger')?.addEventListener('click', () => openModal('watchModal'));
+
+      document.querySelectorAll('[data-open-modal]').forEach(card => {
+        const modalId = card.getAttribute('data-open-modal');
+        card.addEventListener('click', () => openModal(modalId));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal(modalId);
+          }
+        });
+      });
+
+      document.getElementById('openCharityFeedCard')?.addEventListener('click', openCharityFeedGallery);
+      document.getElementById('openCharityFeedCard')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openCharityFeedGallery();
+        }
+      });
+
+      document.querySelectorAll('.quick-node-btn').forEach(btn => {
+        const key = btn.getAttribute('data-node');
+        btn.addEventListener('click', () => {
+          if (key === 'voicewall') {
+            openVoiceWallGallery(false);
+            return;
+          }
+          const info = QUICK_NODES[key];
+          if (info) {
+            document.getElementById('qNodeTitle').textContent = info.title;
+            document.getElementById('qNodeSub').textContent = info.sub;
+            document.getElementById('qNodeDesc').textContent = info.desc;
+            openModal('quickNodeModal');
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) {
+            if (backdrop.id === 'emailDraftModal') closeDraftScreen();
+            else closeModal(backdrop.id);
+          }
+        });
+      });
+
+      document.getElementById('closeDraftBtn')?.addEventListener('click', closeDraftScreen);
+      document.getElementById('draftContinueBtn')?.addEventListener('click', closeDraftScreen);
+      document.getElementById('copySubjectBtn')?.addEventListener('click', () => {
+        copyToClipboard(document.getElementById('draftSubjectOutput')?.textContent || '', 'Copied Subject to clipboard!');
+      });
+      document.getElementById('copyBodyBtn')?.addEventListener('click', () => {
+        copyToClipboard(document.getElementById('draftBodyOutput')?.textContent || '', 'Copied Body to clipboard!');
+      });
+      document.getElementById('copyBothBtn')?.addEventListener('click', () => {
+        const subj = document.getElementById('draftSubjectOutput')?.textContent || '';
+        const body = document.getElementById('draftBodyOutput')?.textContent || '';
+        copyToClipboard('To: ' + TARGET_EMAIL + '\nSubject: ' + subj + '\n\n' + body, 'Copied Subject & Body! Paste into your email to smallandgreen25@gmail.com.');
+      });
+
+      document.getElementById('openVoiceSubmitBtn')?.addEventListener('click', () => {
+        closeModal('voiceWallGalleryModal');
+        openModal('voiceWallModal');
+      });
+      document.getElementById('viewVoiceWallClipsBtn')?.addEventListener('click', () => {
+        openVoiceWallGallery(false);
+      });
+      document.getElementById('openCharitySubmitBtn')?.addEventListener('click', () => {
+        closeModal('charityFeedModal');
+        openModal('charityModal');
+      });
+
+      document.querySelectorAll('.entry-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectEntryMode(btn.getAttribute('data-mode')));
+      });
+
+      document.getElementById('cJurisdiction')?.addEventListener('change', enforceContestantAgeGate);
+      document.getElementById('cAge')?.addEventListener('input', enforceContestantAgeGate);
+
+      document.getElementById('connectStreamBtn')?.addEventListener('click', () => {
+        syncBroadcastStatus(true);
+        const countEl = document.getElementById('liveViewerCount');
+        if (countEl) countEl.textContent = '143 Watching (Connected to Studio Relay)';
+      });
+
+      document.querySelectorAll('.btn-react').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.style.transform = 'scale(1.4)';
+          setTimeout(() => { btn.style.transform = 'scale(1)'; }, 150);
+        });
+      });
+
+      document.getElementById('voiceWallForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const form = e.target;
+        if (!validateSubmissionGuardrails(form, 'voiceWallError')) return;
+        const { subject, body } = recordAndBuildDraft(form, 'goody_voicewall', 'Self-Exclusion Voice Wall');
+        form.reset();
+        closeModal('voiceWallModal');
+        openDraftScreen(subject, body, 'voicewall');
+      });
+
+      document.getElementById('contestantForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const form = e.target;
+        if (!validateSubmissionGuardrails(form, 'contestantError')) return;
+        const { subject, body } = recordAndBuildDraft(form, 'goody_contestants', 'Hot Seat Contestant Application');
+        form.reset();
+        selectEntryMode('PERSON');
+        closeModal('contestantModal');
+        openDraftScreen(subject, body, 'contestant');
+      });
+
+      document.getElementById('charityForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const form = e.target;
+        if (!validateSubmissionGuardrails(form, 'charityError')) return;
+        const { subject, body } = recordAndBuildDraft(form, 'goody_charities', 'Charity Unlisted YouTube Submission');
+        form.reset();
+        closeModal('charityModal');
+        openDraftScreen(subject, body, null);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop.is-open').forEach(m => {
+            if (m.id === 'emailDraftModal') closeDraftScreen();
+            else closeModal(m.id);
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
